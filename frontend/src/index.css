@@ -1,0 +1,33 @@
+/* src/index.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Applies the new animated gradient from the config */
+    @apply bg-gradient-to-r from-brand-beige to-brand-beige-dark bg-[200%_200%] animate-gradient;
+  }
+}
+
+@layer utilities {
+  /* This is the new noise texture overlay.
+    It uses an embedded SVG to create a subtle grain effect over the entire UI,
+    giving our glassmorphism a more premium, tactile feel.
+  */
+  .noise-texture::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.025; /* Very subtle opacity */
+    z-index: 1000;
+  }
+}
